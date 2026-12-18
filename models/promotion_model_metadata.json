@@ -1,0 +1,198 @@
+{
+  "model_version": "1.0.0",
+  "algorithm": "Extra Trees",
+  "estimator": "ExtraTreesClassifier(class_weight='balanced_subsample', max_depth=2,\n                     min_samples_leaf=3, n_estimators=200, n_jobs=-1,\n                     random_state=42)",
+  "best_params": {
+    "n_estimators": 200,
+    "min_samples_leaf": 3,
+    "max_features": "sqrt",
+    "max_depth": 2
+  },
+  "trained_at": "2026-12-18 14:37:29",
+  "evaluation_date": "2026-12-18",
+  "scikit_learn": "1.9.1",
+  "python": "3.12.10",
+  "random_seed": 42,
+  "feature_schema": {
+    "input_columns": [
+      "programme",
+      "level",
+      "semester_1_avg",
+      "semester_2_avg",
+      "annual_avg",
+      "registered_modules",
+      "passed_modules",
+      "failed_modules",
+      "registered_credits",
+      "earned_credits",
+      "attendance",
+      "core_modules_failed",
+      "reassessment_modules",
+      "previous_repeats"
+    ],
+    "numeric_inputs": [
+      "level",
+      "semester_1_avg",
+      "semester_2_avg",
+      "annual_avg",
+      "registered_modules",
+      "passed_modules",
+      "failed_modules",
+      "registered_credits",
+      "earned_credits",
+      "attendance",
+      "core_modules_failed",
+      "reassessment_modules",
+      "previous_repeats"
+    ],
+    "categorical_inputs": [
+      "programme"
+    ],
+    "engineered": [
+      "pass_rate",
+      "fail_rate",
+      "credit_completion_rate",
+      "credit_gap",
+      "semester_change",
+      "semester_min",
+      "core_fail_flag",
+      "reassessment_rate",
+      "repeat_flag",
+      "low_attendance_flag"
+    ],
+    "excluded": [
+      "student_id",
+      "student_name",
+      "gender",
+      "age",
+      "fees_balance_rwf",
+      "promotion_decision",
+      "decision_recorded_at",
+      "raw_id",
+      "source_system",
+      "ingestion_batch",
+      "notes"
+    ]
+  },
+  "classes": [
+    "PROMOTED",
+    "REPEAT",
+    "REVIEW"
+  ],
+  "training_rows": 277,
+  "test_rows": 69,
+  "label_distribution_train": {
+    "PROMOTED": 232,
+    "REVIEW": 26,
+    "REPEAT": 19
+  },
+  "test_metrics": {
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "n_test": 69,
+    "support": {
+      "PROMOTED": 58,
+      "REPEAT": 4,
+      "REVIEW": 7
+    },
+    "macro_f1_ci95": [
+      1.0,
+      1.0
+    ]
+  },
+  "per_class_test": {
+    "PROMOTED": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 58
+    },
+    "REPEAT": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4
+    },
+    "REVIEW": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 7
+    }
+  },
+  "cv_macro_f1": 0.931,
+  "reference_statistics": {
+    "semester_1_avg": {
+      "mean": 63.1171,
+      "std": 14.1644,
+      "min": 18.0,
+      "max": 94.0
+    },
+    "semester_2_avg": {
+      "mean": 65.4532,
+      "std": 13.9499,
+      "min": 29.0,
+      "max": 96.0
+    },
+    "annual_avg": {
+      "mean": 64.2858,
+      "std": 9.675,
+      "min": 35.2,
+      "max": 90.2
+    },
+    "attendance": {
+      "mean": 78.4417,
+      "std": 12.3782,
+      "min": 57.0,
+      "max": 98.9
+    },
+    "pass_rate": {
+      "mean": 0.9156,
+      "std": 0.095,
+      "min": 0.5,
+      "max": 1.0
+    },
+    "credit_completion_rate": {
+      "mean": 0.9156,
+      "std": 0.095,
+      "min": 0.5,
+      "max": 1.0
+    },
+    "failed_modules": {
+      "mean": 0.8439,
+      "std": 0.9503,
+      "min": 0.0,
+      "max": 5.0
+    },
+    "previous_repeats": {
+      "mean": 0.6366,
+      "std": 0.811,
+      "min": 0.0,
+      "max": 2.0
+    }
+  },
+  "artifact_file": "promotion_model.joblib",
+  "artifact_sha256": "7724fda7b417c6ec2fb704fa7bea2fb91a56fef5ab693a0e23e71db6e93ebea7",
+  "smoke_test": {
+    "input": {
+      "programme": "Information Technology",
+      "level": 5,
+      "semester_1_avg": 54.8,
+      "semester_2_avg": 88.9,
+      "annual_avg": 71.8,
+      "registered_modules": 10,
+      "passed_modules": 10,
+      "failed_modules": 0,
+      "registered_credits": 120,
+      "earned_credits": 120,
+      "attendance": 92.0,
+      "core_modules_failed": 0,
+      "reassessment_modules": 0.0,
+      "previous_repeats": 2.0
+    },
+    "expected_label": "PROMOTED"
+  },
+  "advisory_notice": "Scores are model scores, not calibrated probabilities. Labels are synthetic historical labels, not institutional regulations. Human verification is mandatory."
+}

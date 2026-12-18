@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}{{ title }}{% endblock %}
+{% macro body() %}<div class="err-page"><div><div class="code">{{ code|string|replace('0','<span>0</span>')|safe }}</div><h1>{{ title }}</h1><p class="muted" style="max-width:480px;margin:.5rem auto 1.2rem">{{ msg }}</p><a class="btn gold" href="{{ url_for('auth.index') }}">Back to my dashboard</a></div></div>{% endmacro %}
+{% block content %}{{ body() }}{% endblock %}{% block public %}<div style="padding:2rem">{{ body() }}</div>{% endblock %}

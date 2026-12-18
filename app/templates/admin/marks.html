@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Forwarded marks{% endblock %}
+{% block content %}<div class="page-head"><div><h1>HoD-forwarded marks</h1><p>Verified CAT, SA and final scores forwarded by Heads of Department.</p></div></div>
+<div class="card"><table data-table data-page="12"><thead><tr><th>Student</th><th>Name</th><th>Module</th><th>Department</th><th>CAT /40</th><th>SA /60</th><th>Final /100</th><th>Forwarded</th></tr></thead><tbody>
+{% for r in rows %}<tr><td class="mono">{{ r.student_code }}</td><td>{{ r.full_name }}</td><td><b>{{ r.code }}</b> <span class="small muted">{{ r.title }}</span></td><td class="small">{{ r.department }}</td><td>{{ r.cat }}</td><td>{{ r.sa }}</td><td><b>{{ r.final_score }}</b></td><td class="small">{{ r.forwarded_by }}<br>{{ r.forwarded_at|dt }}</td></tr>{% else %}<tr><td colspan="8" class="muted">No marks have been forwarded yet.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

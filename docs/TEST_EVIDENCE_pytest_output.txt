@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /home/claude/StudentPromotion_FA2
+plugins: platformdirs-4.13.0
+collecting ... collected 40 items
+
+tests/test_acceptance.py::test_two_distinct_schemas_and_restricted_app_account PASSED
+tests/test_acceptance.py::test_database_constraints_block_bad_marks PASSED
+tests/test_acceptance.py::test_passwords_are_hashed PASSED              
+tests/test_acceptance.py::test_login_logout_and_bad_password PASSED     
+tests/test_acceptance.py::test_csrf_token_required PASSED               
+tests/test_acceptance.py::test_role_isolation_returns_403[admin] PASSED 
+tests/test_acceptance.py::test_role_isolation_returns_403[registrar] PASSED
+tests/test_acceptance.py::test_role_isolation_returns_403[hod_it] PASSED
+tests/test_acceptance.py::test_role_isolation_returns_403[lecturer1] PASSED
+tests/test_acceptance.py::test_role_isolation_returns_403[26rp00001] PASSED
+tests/test_acceptance.py::test_unauthenticated_users_are_redirected PASSED
+tests/test_acceptance.py::test_lecturer_sees_only_assigned_modules_and_cannot_create_modules PASSED
+tests/test_acceptance.py::test_lecturer_mark_limits_and_read_only_after_submit PASSED
+tests/test_acceptance.py::test_hod_cannot_forward_draft_or_foreign_department PASSED
+tests/test_acceptance.py::test_hod_must_give_reason_when_returning PASSED
+tests/test_acceptance.py::test_prediction_blocked_for_incomplete_records PASSED
+tests/test_acceptance.py::test_prediction_rejected_while_any_mark_is_draft PASSED
+tests/test_acceptance.py::test_registrar_and_admin_can_run_single_and_batch PASSED
+tests/test_acceptance.py::test_students_and_lecturers_cannot_run_predictions PASSED
+tests/test_acceptance.py::test_admin_cannot_approve_before_registrar_confirmation PASSED
+tests/test_acceptance.py::test_registrar_cannot_approve_or_publish PASSED
+tests/test_acceptance.py::test_full_flow_and_student_visibility PASSED  
+tests/test_acceptance.py::test_published_results_not_rerunnable PASSED  
+tests/test_acceptance.py::test_marks_returned_makes_prediction_stale_and_blocks_approval PASSED
+tests/test_acceptance.py::test_invalid_summary_values_rejected PASSED   
+tests/test_acceptance.py::test_student_registration_rules PASSED        
+tests/test_acceptance.py::test_hod_creates_module_and_registrar_creates_student PASSED
+tests/test_acceptance.py::test_audit_log_records_denials_and_transitions PASSED
+tests/test_acceptance.py::test_missing_and_tampered_model_are_handled PASSED
+tests/test_acceptance.py::test_model_blocks_invalid_new_cases_and_never_returns_nan PASSED
+tests/test_acceptance.py::test_all_pages_render[admin] PASSED           
+tests/test_acceptance.py::test_all_pages_render[registrar] PASSED       
+tests/test_acceptance.py::test_all_pages_render[hod_it] PASSED          
+tests/test_acceptance.py::test_all_pages_render[lecturer1] PASSED       
+tests/test_acceptance.py::test_all_pages_render[26rp00001] PASSED       
+tests/test_acceptance.py::test_all_pages_render[26rp00003] PASSED       
+tests/test_acceptance.py::test_404_and_login_pages PASSED               
+tests/test_acceptance.py::test_hod_forward_requires_verification_and_logs_evidence PASSED
+tests/test_acceptance.py::test_hod_edit_module_rules PASSED             
+tests/test_acceptance.py::test_admin_reset_password_forces_change_and_unlocks PASSED
+
+============================= 40 passed in 20.86s ==============================

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}{% from '_macros.html' import csrf %}
+{% block title %}Sign in{% endblock %}
+{% block public %}
+<div class="auth-page">
+  <div class="auth-inner">
+    <div class="auth-stack">
+
+    <header class="auth-brand">
+      <div class="auth-logo">RP</div>
+      <p class="auth-welcome">Welcome to</p>
+      <h1>Student <em>Promotion</em> Decision Support</h1>
+      <p class="auth-org">Rwanda Polytechnic · Huye College</p>
+      <p class="auth-tag">Verified marks, advisory predictions and human-approved decisions.</p>
+    </header>
+
+    <section class="auth-card">
+      <div class="auth-main">
+      <form method="post" autocomplete="off" id="login-form">
+        <h2>Welcome back</h2>
+        <p class="auth-sub">Sign in with your college account.</p>
+        {{ csrf() }}
+
+        <div class="auth-field">
+          <label for="u">Username</label>
+          <input id="u" name="username" required autofocus autocomplete="username" spellcheck="false" autocapitalize="none">
+        </div>
+
+        <div class="auth-field">
+          <label for="p">Password</label>
+          <div class="auth-pw">
+            <input id="p" name="password" type="password" required autocomplete="current-password">
+            <button type="button" class="auth-eye" id="pw-toggle" aria-label="Show password" aria-pressed="false">
+              <svg class="eye-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 4.2A10.7 10.7 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.2 3.2M1 1l22 22"/></svg>
+            </button>
+          </div>
+          <div class="auth-caps" id="caps" hidden>Caps Lock is on</div>
+        </div>
+
+        <button class="auth-submit" type="submit" id="login-btn"><span class="lbl">Sign in</span><span class="spin" aria-hidden="true"></span></button>
+        <p class="auth-help">Forgot your password? Contact your system administrator.</p>
+      </form>
+      </div>
+    </section>
+
+    </div>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/login.js') }}?v=9" defer></script>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}My modules{% endblock %}
+{% block content %}<div class="page-head"><div><h1>My modules</h1><p>You can only see modules assigned to you by the HoD, and only the students registered in them.</p></div></div>
+<div class="grid g3">{% for m in mods %}<div class="card gold"><div class="actions" style="justify-content:space-between"><h2 style="margin:0">{{ m.code }}</h2><span class="badge info">L{{ m.level }} · {{ m.academic_year }}</span></div><p style="margin:.2rem 0 .8rem">{{ m.title }} <span class="muted">({{ m.credits }} cr)</span></p>
+<div class="grid g4" style="gap:.4rem;text-align:center"><div><b>{{ m.enrolled }}</b><div class="small muted">students</div></div><div><b>{{ m.drafts }}</b><div class="small muted">draft</div></div><div><b>{{ m.submitted }}</b><div class="small muted">submitted</div></div><div><b>{{ m.forwarded }}</b><div class="small muted">forwarded</div></div></div>
+{% if m.returned %}<div class="alert warn" style="margin:.7rem 0 0">↩ {{ m.returned }} result(s) returned by the HoD – please correct.</div>{% endif %}
+<div style="margin-top:.9rem"><a class="btn gold" href="{{ url_for('lecturer.module', mid=m.id) }}">Enter marks →</a></div></div>{% else %}<div class="card"><p class="muted">No module has been assigned to you yet. Ask your Head of Department.</p></div>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,9 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% macro stat(n, label, dark=false) %}<div class="stat {{ 'dark' if dark }}"><div class="n" data-count="{{ n }}">0</div><div class="l">{{ label }}</div></div>{% endmacro %}
+{% macro chart(type, data, title='') %}<div class="chart-box"><canvas data-chart='{{ {"type": type, "data": data, "title": title}|tojson }}' role="img" aria-label="{{ title }}"></canvas></div>{% endmacro %}
+{% macro stepper(state) %}
+{# state: 0 marks pending .. 5 published #}
+{% set steps = [('Lecturer','Marks submitted'),('HoD','Marks forwarded'),('Registrar / Admin','Model run'),('Registrar','Prediction confirmed'),('Administrator','Approved & published')] %}
+<div class="stepper" role="list">{% for t, s in steps %}<div class="step {{ 'done' if loop.index0 < state else ('now' if loop.index0 == state else '') }}" role="listitem"><div class="dot">{{ '✔' if loop.index0 < state else loop.index }}</div><div class="t">{{ t }}</div><div class="s">{{ s }}</div></div>{% endfor %}</div>
+{% endmacro %}
+{% macro scorebars(scores, predicted) %}{% for c in ['PROMOTED','REPEAT','REVIEW'] %}{% set v = (scores.get(c) or 0) * 100 %}<div class="scorebar {{ c }}"><div class="row"><span>{{ c }}{% if c == predicted %} ★{% endif %}</span><span>{{ '%.1f'|format(v) }}</span></div><div class="track"><div class="fill" data-w="{{ '%.1f'|format(v) }}"></div></div></div>{% endfor %}{% endmacro %}

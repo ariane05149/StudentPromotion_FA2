@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token() }}"><title>{% block title %}Student Promotion Support{% endblock %} · Rwanda Polytechnic Huye</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}"></head><body>
+{% from '_macros.html' import csrf %}
+{% set nav = {
+ 'ADMIN': [('admin.dashboard','🏠','Dashboard'),('admin.users','👥','Users & roles'),('admin.marks','📑','Forwarded marks'),('admin.predictions','🎯','Predictions & approval'),('admin.audit_log','🛡️','Audit logs'),('admin.model','🧠','Model & monitoring')],
+ 'REGISTRAR': [('registrar.dashboard','🏠','Dashboard'),('registrar.students','🎓','Students & summaries'),('registrar.rosters','📋','Registration rosters'),('registrar.results','📑','Forwarded results'),('registrar.predictions','🎯','Predictions & review')],
+ 'HOD': [('hod.dashboard','🏠','Dashboard'),('hod.modules','📚','Modules'),('hod.review','✅','Review marks'),('hod.students','🎓','Department students')],
+ 'LECTURER': [('lecturer.dashboard','📝','My modules & marks')],
+ 'STUDENT': [('student.dashboard','🏠','My status'),('student.modules','📚','Register modules'),('student.results','🏅','Published results')]} %}
+{% if g.user %}
+<div class="app"><aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="logo">RP</div><div><b>Promotion Support</b><span>Huye College · ICT</span></div></div>
+ <nav class="nav" aria-label="Main">{% for ep, ico, label in nav[g.user.role] %}<a href="{{ url_for(ep) }}" class="{{ 'active' if request.endpoint == ep }}"><span class="ico">{{ ico }}</span>{{ label }}</a>{% endfor %}
+ <div class="sec">Account</div><a href="{{ url_for('auth.change_password') }}"><span class="ico">🔑</span>Change password</a></nav>
+ <div class="side-foot"><b style="color:#fff">Advisory system.</b><br>Model recommendations never replace academic regulations. Every decision needs Registrar confirmation and Administrator approval.<br><br>Model {{ model_version }} · {{ 'ready' if model_ready else 'UNAVAILABLE' }}</div>
+</aside>
+<div class="main"><header class="topbar"><button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button><div class="muted small">{{ g.user.department or 'Rwanda Polytechnic · Huye College' }}</div>
+ <div class="who"><div style="text-align:right"><b>{{ g.user.full_name }}</b><br><span class="role-chip">{{ ROLE_LABEL[g.user.role] }}</span></div><div class="avatar">{{ g.user.full_name[:1] }}</div>
+ <form method="post" action="{{ url_for('auth.logout') }}">{{ csrf() }}<button class="btn sm ghost" type="submit">Sign out</button></form></div></header>
+<div class="content">{% block content %}{% endblock %}</div></div></div>
+{% else %}{% block public %}{% endblock %}{% endif %}
+<div class="toasts" id="toasts" aria-live="polite"></div>
+{% for cat, msg in get_flashed_messages(with_categories=true) %}<span data-flash="{{ cat }}" data-msg="{{ msg }}" hidden></span>{% endfor %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script><script src="{{ url_for('static', filename='js/app.js') }}"></script></body></html>

@@ -1,0 +1,22 @@
+# ---- ML stack: pinned to the versions the model was trained and exported with (pickles are version-sensitive) ----
+numpy==2.5.4
+pandas==3.0.6
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+# ---- Web app ----
+Flask>=3.0
+Flask-WTF>=1.2
+PyMySQL>=1.1
+cryptography>=42
+python-dotenv>=1.0
+# ---- Notebook / plots (VS Code Jupyter *extension* provides the UI – JupyterLab is NOT required) ----
+matplotlib>=3.8
+seaborn>=0.13
+SQLAlchemy>=2.0
+ipykernel>=6.29
+nbformat>=5.9
+nbconvert>=7.0
+jupytext>=1.16
+# ---- Tests ----
+pytest>=8.0
